@@ -79,3 +79,40 @@ commands:
       voice: onyx
     traits:
       - __id: disabled
+  
+  # AI Horde Commands
+  - name: horde
+    prefix: '!'
+    provider: ai-horde
+    type: quick-query
+    model: ""  # Auto-select based on availability
+    settings:
+      max_tokens: 256
+      temperature: 0.7
+    traits:
+      - __id: empty-prompt-message-response
+        msg: Hello! I'm AI Horde bot. Ask me anything!
+  
+  - name: llama
+    prefix: '!'
+    provider: ai-horde
+    type: quick-query
+    model: "koboldcpp/LLaMA2-13B"
+    settings:
+      max_tokens: 512
+      temperature: 0.8
+      aihorde_params:
+        repetition_penalty: 1.1
+        top_k: 40
+    traits:
+      - __id: disabled  # Enable when model is available
+  
+  - name: hordechat
+    prefix: '!'
+    provider: ai-horde
+    type: command-global
+    model: ""
+    settings:
+      max_tokens: 256
+      enable-hard-limit: true
+      hard-limit-length: 2000

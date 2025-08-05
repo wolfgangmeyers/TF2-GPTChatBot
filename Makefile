@@ -90,6 +90,21 @@ format: .venv/pyvenv.cfg
 	$(PYTHON) -m isort .
 	$(PYTHON) -m black .
 
+## aihorde-models	-	List available AI Horde models.
+.PHONY: aihorde-models
+aihorde-models: .venv/pyvenv.cfg
+	$(PYTHON) -m modules.commands.aihorde_utils models
+
+## aihorde-stats	-	Show AI Horde worker statistics.
+.PHONY: aihorde-stats
+aihorde-stats: .venv/pyvenv.cfg
+	$(PYTHON) -m modules.commands.aihorde_utils stats
+
+## aihorde-test	-	Test AI Horde text generation.
+.PHONY: aihorde-test
+aihorde-test: .venv/pyvenv.cfg
+	$(PYTHON) -m modules.commands.aihorde_utils test
+
 # Install .venv for python
 .venv/pyvenv.cfg: requirements.txt
 	python -m venv .venv

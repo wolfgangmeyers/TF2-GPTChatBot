@@ -1,6 +1,7 @@
 from abc import ABC
 from typing import Callable, Dict
 
+from modules.api.llm.aihorde import AIHordeLLMProvider
 from modules.api.llm.groq import GroqCloudLLMProvider
 from modules.api.llm.openai import OpenAILLMProvider
 from modules.api.llm.textgen_webui import TextGenerationWebUILLMProvider
@@ -54,6 +55,7 @@ LLM_PROVIDERS = {
     "open-ai": OpenAILLMProvider,
     "groq-cloud": GroqCloudLLMProvider,
     "text-generation-webui": TextGenerationWebUILLMProvider,
+    "ai-horde": AIHordeLLMProvider,
 }
 
 

@@ -32,6 +32,9 @@ OPENAI_API_KEY=sk-XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
 # Groq Cloud API Key (required for Groq commands)
 GROQ_API_KEY=gsk_XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
 
+# AI Horde API Key (optional - defaults to anonymous access)
+AIHORDE_API_KEY=0000000000  # Use registered key for better priority
+
 # Steam Web API Key (required for stats features)
 STEAM_WEBAPI_KEY=XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
 ```

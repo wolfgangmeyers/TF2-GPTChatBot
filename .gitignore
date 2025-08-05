@@ -23,4 +23,7 @@ build
 
 # Env
 venv
+.venvmodules
+**/__pycache__
 .venv
+.claude

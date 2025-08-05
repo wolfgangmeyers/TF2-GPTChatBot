@@ -79,6 +79,13 @@ class Config(BaseModel):
     # GroqCloud
     GROQ_API_KEY: str = "gsk_" + "X" * 52
 
+    # AI Horde
+    AIHORDE_API_KEY: str = "0000000000"  # Use registered API key for better priority
+    AIHORDE_DEFAULT_MODEL: str = ""  # Leave empty for auto-selection
+    AIHORDE_TIMEOUT: int = 120  # Maximum wait time in seconds
+    AIHORDE_TRUSTED_WORKERS_ONLY: bool = False
+    AIHORDE_ALLOW_SLOW_WORKERS: bool = True
+
     # Chat
     DELAY_BETWEEN_MESSAGES: float = 1.3
     CLEAR_CHAT_COMMAND: str = "!clear"
@@ -139,6 +146,20 @@ class ValidatableConfig(Config):
             raise ValueError(
                 f"Invalid RTD_MODE value! Expected one of {[mode.value for mode in RTDModes]}."
             )
+        return v
+
+    @field_validator("AIHORDE_API_KEY")
+    def validate_aihorde_key(cls, v):
+        if not v:
+            return "0000000000"  # Default to anonymous
+        if not isinstance(v, str) or len(v) < 10:
+            raise ValueError("Invalid AI Horde API key format")
+        return v
+
+    @field_validator("AIHORDE_TIMEOUT")
+    def validate_aihorde_timeout(cls, v):
+        if v < 10 or v > 600:
+            raise ValueError("AI Horde timeout must be between 10 and 600 seconds")
         return v
 
     @field_validator("TF2_LOGFILE_PATH")
